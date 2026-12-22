@@ -8,9 +8,8 @@ permissions:
   pages: write
   id-token: write
 jobs:
-  site:
+  build:
     runs-on: ubuntu-latest
-    environment: github-pages
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -20,5 +19,11 @@ jobs:
           python3 logo.py
           python3 build.py
           cp logo.svg _site/
+          printf 'tiktok-developers-site-verification=aTKJwqxpRUrbSrjBulpm0X7ecRcUARq6' > _site/tiktokaTKJwqxpRUrbSrjBulpm0X7ecRcUARq6.txt
       - uses: actions/upload-pages-artifact@v3
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
       - uses: actions/deploy-pages@v4
